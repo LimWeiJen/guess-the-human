@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ds77e6kvlggwn"]
+
+[ext_resource type="Script" uid="uid://btwugcpubrukk" path="res://character/character.gd" id="1_7r8eh"]
+
+[node name="AI Character" type="Node3D" groups=["ai character"]]
+script = ExtResource("1_7r8eh")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)

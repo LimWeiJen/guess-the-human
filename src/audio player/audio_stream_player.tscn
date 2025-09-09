@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpxtvxa3k4biw"]
+
+[ext_resource type="AudioStream" uid="uid://cnnacshfcbmxf" path="res://sound effects/inside-old-train-169418.mp3" id="1_3qcy5"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_3qcy5")
+volume_db = -26.667
+autoplay = true

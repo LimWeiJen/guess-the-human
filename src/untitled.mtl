@@ -1,0 +1,176 @@
+# Blender 4.2.2 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Ga_Eyelash_Pbr
+Ns 20.000006
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Eyelash_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Eyelash_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Eyelash_Pbr_Normal.png
+
+newmtl Ga_Nails_Pbr
+Ns 10.000005
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Nails_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Nails_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Nails_Pbr_Normal.png
+
+newmtl Ga_Skin_Arm_Pbr
+Ns 10.000005
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Arm_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Arm_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Arm_Pbr_Normal.png
+
+newmtl Ga_Skin_Body_Pbr
+Ns 10.000005
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Body_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Body_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Body_Pbr_Normal.png
+
+newmtl Ga_Skin_Head_Pbr
+Ns 10.000005
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Head_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Head_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Head_Pbr_Normal.png
+
+newmtl Ga_Skin_Leg_Pbr
+Ns 10.000005
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Leg_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Leg_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Skin_Leg_Pbr_Normal.png
+
+newmtl Ga_Tongue_Pbr
+Ns 20.000006
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Tongue_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Tongue_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Ga_Tongue_Pbr_Normal.png
+
+newmtl Std_Cornea_L_Pbr
+Ns 110.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Cornea_L_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Cornea_L_Pbr_Diffuse.png
+
+newmtl Std_Cornea_R_Pbr
+Ns 110.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Cornea_R_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Cornea_R_Pbr_Diffuse.png
+
+newmtl Std_Eye_L_Pbr
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.600000 0.600000 0.600000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Eye_L_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Eye_L_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Eye_L_Pbr_Normal.png
+
+newmtl Std_Eye_R_Pbr
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.600000 0.600000 0.600000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Eye_R_Pbr_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Eye_R_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Eye_R_Pbr_Normal.png
+
+newmtl Std_Lower_Teeth_Pbr
+Ns 20.000006
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Lower_Teeth_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Lower_Teeth_Pbr_Normal.png
+
+newmtl Std_Upper_Teeth_Pbr
+Ns 20.000006
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Upper_Teeth_Pbr_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/Std_Upper_Teeth_Pbr_Normal.png
+
+newmtl braids_Transparency_Tra
+Ns 1000.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/braids_Transparency_Tra_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/braids_Transparency_Tra_Normal.png
+
+newmtl defaultMat_001_Tra
+Ns 470.000031
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/defaultMat_001_Tra_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/defaultMat_001_Tra_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/defaultMat_001_Tra_Normal.png
+
+newmtl dress_Tra
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/dress_Tra_Diffuse.png
+map_d C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/dress_Tra_Diffuse.png
+map_Bump -bm 1.000000 C:/Users/Lim Wei Jen/Downloads/cleopatra/source/Cleopatra/Cleopatra/Cleopatra.fbm/dress_Tra_Bump.png

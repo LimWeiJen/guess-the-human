@@ -1,0 +1,49 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[GD-Sync]
+
+version="0.11"
+publicKey="d1b583f34c8f8185"
+privateKey="c94f9fb240df8449"
+
+[application]
+
+config/name="Guess The Human"
+run/main_scene="uid://cmt0gnnejaqow"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="uid://do84lk7w8avlh"
+config/windows_native_icon="res://Screenshot 2025-09-04 181956.ico"
+
+[audio]
+
+driver/enable_input=true
+
+[autoload]
+
+Player2="*res://player2 server/player2 server.gd"
+Server="*res://main server/main server.gd"
+Multiplayer="res://multiplayer/multiplayer.gd"
+GlobalAudioStreamPlayer="*res://audio player/audio_stream_player.tscn"
+Ui="*res://ui/ui.tscn"
+GlobalCanvasLayer="*res://canvas_layer.tscn"
+
+[display]
+
+window/stretch/mode="canvas_items"
+
+[global_group]
+
+"ai character"=""
+"human character"=""
+
+[rendering]
+
+renderer/rendering_method="mobile"

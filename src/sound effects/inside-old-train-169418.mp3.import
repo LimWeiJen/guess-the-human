@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cnnacshfcbmxf"
+path="res://.godot/imported/inside-old-train-169418.mp3-9f0e74ea7d317bbc76e7a8da2e703265.mp3str"
+
+[deps]
+
+source_file="res://sound effects/inside-old-train-169418.mp3"
+dest_files=["res://.godot/imported/inside-old-train-169418.mp3-9f0e74ea7d317bbc76e7a8da2e703265.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
