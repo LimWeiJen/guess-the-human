@@ -41,6 +41,7 @@ func idle_animation():
 
 func _ready():
 	GlobalCanvasLayer.get_node("Button").connect("pressed", _on_button_pressed)
+	GlobalCanvasLayer.get_node("TextEdit").connect("text_submitted", _on_text_submitted)
 	# Hide and lock mouse
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
@@ -122,6 +123,13 @@ func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		# Unlock mouse when pressing ESC
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ENTER and speaking and can_start_speaking:
+		_on_button_pressed()
+
+func _on_text_submitted(_new_text: String):
+	if speaking:
+		_on_button_pressed()
 #endregion
 
 #region AI Talking
@@ -133,7 +141,7 @@ func interpret_question(question: String):
 	var prompt = """
 You are %s (the historical figure) with the personality of %s, and you are in a cabin full of other AI characters, but you are suspected to be a human pretending to be the historical figure.
 To solve this, you are given a question: %s
-You must answer the question in a way that is consistent with your character in order to proof that you are an AI and not a human pretending to be the historical figure.
+You must answer the question in a way that is brief, short, simple and consistent with your character in order to proof that you are an AI and not a human pretending to be the historical figure. Make your answer as short as possible.
 Your answer should be within 300 characters.
 You should only return your answer in the text form without any formatting like asterisk or underscore.
 	""" % [char_name, personality.pick_random(), question]
@@ -143,8 +151,9 @@ You should only return your answer in the text form without any formatting like 
 func generate_question_for(target_char: String):
 	var prompt = """
 You are %s (the historical figure), and you are in a cabin full of other AI characters, but you are suspected to be a human pretending to be the historical figure.
-To solve this, you are required to ask %s a question to see if they are an AI or a human.
+To solve this, you are required to ask %s a very simple, short, and creative question to see if they are an AI or a human. Make your question as short as possible.
 You should only return the speech you want to say, so simple text only.
+Your question should be within 300 characters.
 """ % [char_name, target_char]
 	return await Player2.create_chat_completion(char_history, prompt)
 

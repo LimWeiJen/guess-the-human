@@ -16,10 +16,11 @@ bg_color = Color(0.211765, 0.211765, 0.211765, 0.639216)
 script = ExtResource("1_1cf1h")
 
 [node name="TextureRect" type="TextureRect" parent="."]
-offset_left = -10.0
-offset_top = -66.0
-offset_right = 1162.0
-offset_bottom = 702.0
+modulate = Color(0.347817, 0.347817, 0.347817, 1)
+offset_left = -95.0
+offset_top = -15.0
+offset_right = 1278.0
+offset_bottom = 668.0
 texture = ExtResource("3_rpv8w")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
@@ -41,14 +42,6 @@ theme_override_font_sizes/font_size = 100
 text = "Guess The Human"
 horizontal_alignment = 1
 
-[node name="LineEdit2" type="LineEdit" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_inc11")
-theme_override_font_sizes/font_size = 20
-placeholder_text = "Number Of Characters (Max 3)"
-alignment = 1
-flat = true
-
 [node name="create lobby" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_inc11")
@@ -58,5 +51,31 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_1mduk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rpv8w")
 text = "Start Game"
 
-[connection signal="text_changed" from="VBoxContainer/LineEdit2" to="." method="_on_line_edit_2_text_changed"]
+[node name="authenticate" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_inc11")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rpv8w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1mduk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rpv8w")
+text = "authenticate Via Web"
+
+[node name="authenticate local" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_inc11")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rpv8w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1mduk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rpv8w")
+text = "authenticate locally (With Player2 App Installed)"
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_inc11")
+theme_override_font_sizes/font_size = 20
+text = "*pop ups need to be enabled for player2 authentication"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="VBoxContainer/create lobby" to="." method="_on_create_lobby_pressed"]
+[connection signal="pressed" from="VBoxContainer/authenticate" to="." method="_on_authenticate_pressed"]
+[connection signal="pressed" from="VBoxContainer/authenticate local" to="." method="_on_authenticate_local_pressed"]

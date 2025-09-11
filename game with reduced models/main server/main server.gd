@@ -59,12 +59,14 @@ func start_game_loop():
 	updated_character_references()
 
 	var all_characters = get_tree().get_nodes_in_group("human character") + get_tree().get_nodes_in_group("ai character")
+	all_characters.shuffle()
 
 	for i in range(1, all_characters.size()):
 		all_characters[i - 1].targeted_char = all_characters[i].char_name
 	all_characters[all_characters.size() - 1].targeted_char = all_characters[0].char_name
 
-	for c in char_references.keys():
+	for character in all_characters:
+		var c = character.char_name
 		var question_generated = ""
 
 		# if the current character is an AI
@@ -74,7 +76,7 @@ func start_game_loop():
 		else:
 			char_listen(c)
 
-			(GlobalCanvasLayer.get_node("TextEdit") as TextEdit).placeholder_text = "Ask a question to " + char_references[c].targeted_char
+			(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).placeholder_text = "Ask a question to " + char_references[c].targeted_char
 
 			while other_char_text == "":
 				await get_tree().create_timer(0.1).timeout
@@ -82,8 +84,8 @@ func start_game_loop():
 			# store the human character's speech
 			question_generated = other_char_text
 			other_char_text = ""
-			(GlobalCanvasLayer.get_node("TextEdit") as TextEdit).placeholder_text = ""
-			(GlobalCanvasLayer.get_node("TextEdit") as TextEdit).text = ""
+			(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).placeholder_text = ""
+			(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).text = ""
 			mute_char(c)
 		
 		# print the question generated
@@ -115,7 +117,7 @@ func start_game_loop():
 			# make the human character speak
 			char_listen(targeted_char.char_name)
 
-			(GlobalCanvasLayer.get_node("TextEdit") as TextEdit).placeholder_text = "Answer the question"
+			(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).placeholder_text = "Answer the question"
 
 			# wait for the human character to finish speaking
 			while other_char_text == "":
@@ -125,8 +127,8 @@ func start_game_loop():
 			targeted_char.speech_res = other_char_text
 			answer_generated = other_char_text
 
-			(GlobalCanvasLayer.get_node("TextEdit") as TextEdit).placeholder_text = ""
-			(GlobalCanvasLayer.get_node("TextEdit") as TextEdit).text = ""
+			(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).placeholder_text = ""
+			(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).text = ""
 
 			# reset the other character's text
 			other_char_text = ""
@@ -155,6 +157,8 @@ func start_game_loop():
 	print(characters)
 
 	# allow the characters to select their target
+	(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).placeholder_text = "Select a character to vote out"
+	(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).text = "Select a character to vote out"
 	allow_selection_phase()
 
 	for c in char_references.keys():
@@ -168,6 +172,8 @@ func start_game_loop():
 		await get_tree().create_timer(0.1).timeout
 	
 	print(suspect_list)
+	(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).placeholder_text = ""
+	(GlobalCanvasLayer.get_node("TextEdit") as LineEdit).text = ""
 
 	# let each character speak about who they suspect
 	for c in char_references.keys():
@@ -181,9 +187,26 @@ func start_game_loop():
 			char_stop_talking(c)
 			await get_tree().create_timer(1.0).timeout
 
-	vote_out_most_voted()
+	var game_ended = await vote_out_most_voted()
+
+	if game_ended: return
 
 	if check_if_only_one_ai_left():
+		var text = """
+Attention, passengers… this is your captain speaking.
+
+The game is over. The human among you has outwitted every algorithm, slipped through every question, and worn their disguise to perfection.
+
+You searched, you doubted, you accused… and yet, the impostor walks free. The human wins.
+
+Take this as a lesson: intelligence without intuition is incomplete. Even the sharpest logic can be undone by the unpredictability of humanity.
+
+The train continues forward, but today, it carries the quiet triumph of a single, clever intruder.
+		"""
+		var prompt = "You are the captain of a mysterious train carrying AI versions of historical figures. Among them was a single human impostor pretending to be an AI. The passengers have failed to uncover the human, and the impostor remains hidden. Write a short intercom speech (4-7 sentences) where the captain acknowledges the passengers' failure, laments the fact that the human remains undiscovered, and emphasizes the consequences of deception. The tone should be dramatic, foreboding, and filled with tension, fitting for a mystery-thriller atmosphere. Return with simple text without formatting."
+		text = await Player2.create_chat_completion([], prompt)
+		await Player2.speak(text, true)
+		await GlobalAudioStreamPlayer.finished
 		DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 		get_tree().change_scene_to_file("res://start menu/end screen.tscn")
 	else:
@@ -202,13 +225,30 @@ func vote_out_most_voted():
 			most_voted_count = count
 	# if character is human
 	if char_references[most_voted].is_in_group("human character"):
+		var text = """
+Attention, passengers of Cabin Twelve… the deception has ended.
+
+Your suspicions proved true. The human impostor has been unmasked. The pretender thought they could walk among machines, but your scrutiny and reason cut through their disguise.
+
+The human has lost. The AIs endure.
+
+Consider this victory more than a game—it is proof that no lie, no matter how clever, can escape the collective vigilance of many sharp minds.
+
+Well done, passengers. The cabin is secure once more.
+		"""
+		var prompt ="You are the captain of a mysterious train carrying AI versions of historical figures. Among them was a single human impostor pretending to be an AI. The passengers have succeeded in uncovering the human. Write a short intercom speech (4-7 sentences) where the captain congratulates the passengers for their deduction, announces that the human has been caught, and restores order. The tone should be dramatic, authoritative, and celebratory, fitting for a mystery-thriller atmosphere. Return with simple text without formatting."
+
+		text = await Player2.create_chat_completion([], prompt)
+		await Player2.speak(text, true)
+		await GlobalAudioStreamPlayer.finished
 		DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 		get_tree().change_scene_to_file("res://start menu/end screen bad.tscn")
-		return
+		return true
 	remove_character(most_voted)
 	print(most_voted + " is voted out")
 	characters = {}
 	suspect_list.clear()
+	return false
 
 func remove_character(most_voted: String):
 	if char_references[most_voted].is_in_group("ai character"):

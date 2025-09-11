@@ -249,7 +249,7 @@ talking_animation_name = "Armature|mixamo_com|Layer0_002"
 idle_animation_name = "Armature|mixamo_com|Layer0_001"
 
 [node name="princess" parent="." instance=ExtResource("2_18sub")]
-transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, -0.0969961, 0)
+transform = Transform3D(0.005, 0, 0, 0, 0.005, 0, 0, 0, 0.005, 0, -0.220872, 0.0284931)
 
 [node name="Skeleton3D" parent="princess/Armature" index="0"]
 bones/0/position = Vector3(1.59277, 3.20217, -6451.16)

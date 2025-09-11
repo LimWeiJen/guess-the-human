@@ -18,18 +18,61 @@ var p2key = ""
 
 func _ready():
 	add_child(http_request)
-	p2key = (await authenticate())["p2Key"]
-	#server_ok = await get_server_health()
-	server_ok = true
-	if server_ok:
-		push_warning("AI Server is ready!")
-		# Test the API with the correct format
-		var test_result = await create_chat_completion([{"role": "user", "content": "what is your name?"}], "Your name is John Doe")
-		if test_result != "":
-			push_warning("Test successful: " + test_result)
-			can_start_game = true
+
+func localAuth():
+	# Wait for concurrent request limit
+	await _wait_for_request_slot()
+
+	# Mark request as active
+	active_requests += 1
+
+	var result = ""
+	var max_retries = 3
+
+	for attempt in range(max_retries):
+		# Wait for rate limiting
+		await _wait_for_rate_limit()
+
+		# Convert to JSON string properly
+		var headers = ["Content-Type: application/json", "Accept: application/json"]
+
+		push_warning("Making AI request attempt %d/%d" % [attempt + 1, max_retries])
+
+		# Make the request
+		http_request.request("http://127.0.0.1:4315/v1/login/web/0198bd4a-12de-7b6a-a1f0-1bbdfc249f8f", headers, HTTPClient.METHOD_POST)
+		var http_result = await http_request.request_completed
+
+		# Update last request time for rate limiting
+		last_request_time = Time.get_unix_time_from_system()
+
+		# Process the result
+		var json = _process_result(http_result)
+
+		# Check if we got a valid response
+		if json.has("p2Key"):
+			result = json["p2Key"]
+			break  # Success, exit retry loop
+
+		# Check if it was a 429 error (queue full)
+		var response_code = http_result[1]
+		if response_code == 429:
+			if attempt < max_retries - 1:
+				var wait_time = (attempt + 1) * 2.0  # Exponential backoff: 5s, 10s, 15s
+				push_warning("Queue full (429), waiting %.1f seconds before retry %d/%d" % [wait_time, attempt + 2, max_retries])
+				await get_tree().create_timer(wait_time).timeout
+			else:
+				push_error("Failed after %d attempts due to server queue being full. Consider upgrading Patron tier." % max_retries)
 		else:
-			push_error("Initial test failed - check server queue status")
+			# Other error, don't retry
+			break
+
+	# Mark request as completed
+	active_requests -= 1
+
+	if str(result) == "":
+		push_error("AI request failed after all retry attempts")
+
+	return result
 
 func authenticate():
 	# Wait for concurrent request limit
@@ -109,7 +152,7 @@ func authenticate():
 	return result
 
 func get_server_health() -> bool:
-	http_request.request(url + "/health")
+	http_request.request("http://127.0.0.1:4315/v1/health")
 	var result = await http_request.request_completed
 	var json = _process_result(result)
 	return json.has("client_version") and json["client_version"] is String

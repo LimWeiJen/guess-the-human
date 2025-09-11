@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://on773f4o3sgy"]
+[gd_scene load_steps=7 format=3 uid="uid://cmesw45fyamw2"]
 
-[ext_resource type="Script" uid="uid://dkqrscw1nh4gv" path="res://start menu/start_menu.gd" id="1_dtxx2"]
-[ext_resource type="Texture2D" uid="uid://do84lk7w8avlh" path="res://Screenshot 2025-09-04 181956.png" id="2_dtuxj"]
-[ext_resource type="FontFile" uid="uid://c8ev80srplgic" path="res://MajorMonoDisplay-Regular.ttf" id="3_fk3tk"]
+[ext_resource type="Script" uid="uid://dkqrscw1nh4gv" path="res://start menu/start_menu.gd" id="1_2h0fu"]
+[ext_resource type="Texture2D" uid="uid://do84lk7w8avlh" path="res://Screenshot 2025-09-04 181956.png" id="2_1hclo"]
+[ext_resource type="FontFile" uid="uid://c8ev80srplgic" path="res://MajorMonoDisplay-Regular.ttf" id="3_fxcvb"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rpv8w"]
 
@@ -13,14 +13,14 @@ bg_color = Color(0.156863, 0.156863, 0.156863, 0.745098)
 bg_color = Color(0.211765, 0.211765, 0.211765, 0.639216)
 
 [node name="Start Menu" type="CanvasLayer"]
-script = ExtResource("1_dtxx2")
+script = ExtResource("1_2h0fu")
 
 [node name="TextureRect" type="TextureRect" parent="."]
-offset_left = -10.0
-offset_top = -66.0
-offset_right = 1162.0
-offset_bottom = 702.0
-texture = ExtResource("2_dtuxj")
+offset_left = -95.0
+offset_top = -15.0
+offset_right = 1278.0
+offset_bottom = 668.0
+texture = ExtResource("2_1hclo")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 anchors_preset = 15
@@ -36,28 +36,19 @@ alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_fk3tk")
+theme_override_fonts/font = ExtResource("3_fxcvb")
 theme_override_font_sizes/font_size = 50
 text = "End Of Game"
 horizontal_alignment = 1
 
-[node name="LineEdit2" type="LineEdit" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_fk3tk")
-theme_override_font_sizes/font_size = 20
-placeholder_text = "Number Of Characters (Max 3)"
-alignment = 1
-flat = true
-
 [node name="create lobby" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("3_fk3tk")
+theme_override_fonts/font = ExtResource("3_fxcvb")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rpv8w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_1mduk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rpv8w")
 text = "Play Again"
 
-[connection signal="text_changed" from="VBoxContainer/LineEdit2" to="." method="_on_line_edit_2_text_changed"]
 [connection signal="pressed" from="VBoxContainer/create lobby" to="." method="_on_create_lobby_pressed"]

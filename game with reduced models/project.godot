@@ -30,7 +30,6 @@ driver/enable_input=true
 
 Player2="*res://player2 server/player2 server.gd"
 Server="*res://main server/main server.gd"
-Multiplayer="res://multiplayer/multiplayer.gd"
 GlobalAudioStreamPlayer="*res://audio player/audio_stream_player.tscn"
 Ui="*res://ui/ui.tscn"
 GlobalCanvasLayer="*res://canvas_layer.tscn"
