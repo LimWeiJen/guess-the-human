@@ -1,6 +1,5 @@
-[gd_scene load_steps=14 format=3 uid="uid://dpd6ki7rbw14u"]
+[gd_scene load_steps=13 format=3 uid="uid://dpd6ki7rbw14u"]
 
-[ext_resource type="PackedScene" uid="uid://fuwugt1q7bag" path="res://models/cabin/1930s_train_cabin.glb" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cde0jseiaxbpy" path="res://character/characters/cleopatra.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://b1xtwb78akjoo" path="res://character/characters/einstein.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://decijjam2nka4" path="res://character/characters/ibn khaldun.tscn" id="4_1bvp3"]
@@ -32,8 +31,18 @@ fog_light_color = Color(0, 0, 0, 1)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_h2yge")
 
-[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_ig7tw")]
+[node name="Sketchfab_Scene" parent="."]
+_import_path = NodePath("")
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -1.16622, 0, 0)
+script = null
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.147675, 0.385796, -0.0509726)
