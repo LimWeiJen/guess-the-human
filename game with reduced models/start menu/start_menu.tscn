@@ -69,7 +69,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_1mduk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rpv8w")
 text = "authenticate locally (With Player2 App Installed)"
 
-[node name="Label2" type="Label" parent="VBoxContainer"]
+[node name="Popup Info Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_inc11")
 theme_override_font_sizes/font_size = 20

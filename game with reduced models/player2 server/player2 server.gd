@@ -16,6 +16,8 @@ var url = "https://api.player2.game/v1"
 
 var p2key = ""
 
+var hosted_on_player2_site := false
+
 func _ready():
 	add_child(http_request)
 
@@ -191,9 +193,10 @@ func create_chat_completion(character_history: Array = [], additional_context: S
 
 		# Convert to JSON string properly
 		var json_string = JSON.stringify(request_body)
-		var headers = ["Content-Type: application/json", "player2-game-key: monarch-of-the-machine", "Authorization: Bearer " + p2key]
-
-		push_warning(p2key)
+		var headers = ["Content-Type: application/json", "player2-game-key: monarch-of-the-machine"]
+		if not hosted_on_player2_site:
+			headers.push_back("Authorization: Bearer " + p2key)
+			push_warning(p2key)
 
 		push_warning("Making AI request attempt %d/%d with %d messages" % [attempt + 1, max_retries, messages.size()])
 
@@ -263,7 +266,9 @@ func speak(text: String, male_voice: bool, voice_id: String = "01955d76-ed5b-74a
 
 		# Convert to JSON string properly
 		var json_string = JSON.stringify(request_body)
-		var headers = ["Content-Type: application/json", "player2-game-key: monarch-of-the-machine", "Authorization: Bearer " + p2key]
+		var headers = ["Content-Type: application/json", "player2-game-key: monarch-of-the-machine"]
+		if not hosted_on_player2_site:
+			headers.push_back("Authorization: Bearer " + p2key)
 
 		push_warning("Making TTS request attempt %d/%d for text: %s" % [attempt + 1, max_retries, text])
 
