@@ -12,24 +12,13 @@ var min_request_interval = 1.0 # 1 seconds between requests to avoid queue build
 var active_requests = 0 # Track how many requests are currently active
 var max_concurrent_requests = 1 # Only allow 1 request at a time to be safe
 
-var off_player2_web_api_url = "https://api.player2.game/v1"
-var on_player2_web_api_url = "https://games.player2.game/_api/v1"
-var url = off_player2_web_api_url
+var url = "https://api.player2.game/v1"
 var using_cookie_auth = false
-
 var p2key = ""
 
 func _ready():
 	add_child(http_request)
-	if Engine.has_singleton("JavaScriptBridge"):
-		push_warning("In browser")
-		var origin = JavaScriptBridge.eval("window.location.origin", true)
-		if origin != null:
-			if origin.ends_with("player2.game"):
-				push_warning("Using cookie auth because you're on player2.game")
-				url = on_player2_web_api_url
-				using_cookie_auth = true
-				can_start_game = true
+	using_cookie_auth = await determine_if_cookie_auth()
 
 func localAuth():
 	# Wait for concurrent request limit
@@ -51,7 +40,6 @@ func localAuth():
 		push_warning("Making AI request attempt %d/%d" % [attempt + 1, max_retries])
 
 		# Make the request
-		http_request.set_accept_gzip(false)
 		http_request.request("http://127.0.0.1:4315/v1/login/web/0198bd4a-12de-7b6a-a1f0-1bbdfc249f8f", headers, HTTPClient.METHOD_POST)
 		var http_result = await http_request.request_completed
 
@@ -113,7 +101,6 @@ func authenticate():
 		push_warning("Making AI request attempt %d/%d" % [attempt + 1, max_retries])
 
 		# Make the request
-		http_request.set_accept_gzip(false)
 		http_request.request(url + "/login/device/new", headers, HTTPClient.METHOD_POST, json_string)
 		var http_result = await http_request.request_completed
 
@@ -132,14 +119,12 @@ func authenticate():
 			}
 			OS.shell_open(json["verificationUriComplete"])
 			json_string = JSON.stringify(request_body)
-			http_request.set_accept_gzip(false)
 			http_request.request(url + "/login/device/token", headers, HTTPClient.METHOD_POST, json_string)
 			http_result = await http_request.request_completed
 			json = _process_result(http_result)
 			while not json:
 				await get_tree().create_timer(1.0).timeout
 				print("trying to connect")
-				http_request.set_accept_gzip(false)
 				http_request.request(url + "/login/device/token", headers, HTTPClient.METHOD_POST, json_string)
 				http_result = await http_request.request_completed
 				json = _process_result(http_result)
@@ -168,11 +153,16 @@ func authenticate():
 	return result
 
 func get_server_health() -> bool:
-	http_request.set_accept_gzip(false)
 	http_request.request("http://127.0.0.1:4315/v1/health")
 	var result = await http_request.request_completed
 	var json = _process_result(result)
 	return json.has("client_version") and json["client_version"] is String
+
+func determine_if_cookie_auth():
+	# Make health call to the url and check if it returns a 200
+	http_request.request(url + "/health")
+	var result = await http_request.request_completed
+	return result[1] == 200
 
 # Queue-aware implementation to handle server queue limit of 2
 func create_chat_completion(character_history: Array = [], additional_context: String = ""):
@@ -217,7 +207,6 @@ func create_chat_completion(character_history: Array = [], additional_context: S
 		push_warning("Making AI request attempt %d/%d with %d messages" % [attempt + 1, max_retries, messages.size()])
 
 		# Make the request
-		http_request.set_accept_gzip(false)
 		http_request.request(url + "/chat/completions", headers, HTTPClient.METHOD_POST, json_string)
 		var http_result = await http_request.request_completed
 
@@ -290,7 +279,6 @@ func speak(text: String, male_voice: bool, voice_id: String = "01955d76-ed5b-74a
 		push_warning("Making TTS request attempt %d/%d for text: %s" % [attempt + 1, max_retries, text])
 
 		# Make the request
-		http_request.set_accept_gzip(false) # Prevent gzip compression issues in WebGL
 		var error = http_request.request(url + "/tts/speak", headers, HTTPClient.METHOD_POST, json_string)
 		if error != OK:
 			push_error("TTS request failed: " + str(error))

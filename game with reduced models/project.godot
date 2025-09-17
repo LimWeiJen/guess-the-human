@@ -42,7 +42,3 @@ window/stretch/mode="canvas_items"
 
 "ai character"=""
 "human character"=""
-
-[rendering]
-
-renderer/rendering_method="mobile"
