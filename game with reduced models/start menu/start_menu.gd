@@ -2,6 +2,14 @@ extends CanvasLayer
 
 func _ready():
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
+	# Check if running on local web page
+	if _is_hosted_on_player2_site():
+		Player2.server_ok = true
+		Player2.can_start_game = true
+		Player2.hosted_on_player2_site = true
+		$"VBoxContainer/authenticate".hide()
+		$"VBoxContainer/authenticate local".hide()
+		$"VBoxContainer/Popup Info Label".hide()
 
 func _process(_delta):
 	$"VBoxContainer/create lobby".disabled = not Player2.can_start_game
@@ -39,4 +47,17 @@ func _on_authenticate_local_pressed():
 		else:
 			push_error("Initial test failed - check server queue status")
 
-
+# Whether we're hosted on the Player2 web site.
+# Authentication is auto handled there.
+func _is_hosted_on_player2_site() -> bool:
+	if Engine.has_singleton("JavaScriptBridge"):
+		var origin = JavaScriptBridge.eval("window.location.origin", true)
+		if origin is String and origin.ends_with('player2.game'):
+			# We are in the internal site. OVERRIDE
+			print("hosted auth: Found that we're hosted on player2 site.")
+			return true
+		else:
+			print("hosted auth: not hosted on player2 site: ", origin)
+	else:
+		print("hosted auth: (no js bridge)")
+	return false
